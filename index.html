@@ -159,6 +159,70 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;b
 @keyframes whatsPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.25)}50%{box-shadow:0 0 0 12px rgba(37,211,102,0)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:700px){body:before{background-size:55px 55px;opacity:.1}.cursor-glow{display:none}.hero:before{width:320px;height:320px}.hero:after{width:300px;height:300px}.sgt-orbit{animation:orbitPulse 6s ease-in-out infinite}.sgt-panel{animation:panelFloat 6s ease-in-out infinite}}
+
+/* SGT ATTRACTIVE MOTION PASS */
+:root{--glow:rgba(132,82,190,.18)}
+body{overflow-x:hidden}
+.nav.scrolled{box-shadow:0 10px 35px rgba(50,16,95,.10);background:rgba(255,254,250,.96)}
+.hero{isolation:isolate}
+.hero:after{content:'';position:absolute;inset:-20% -10%;z-index:-2;background:radial-gradient(circle at 78% 25%,rgba(255,211,78,.16),transparent 20%),radial-gradient(circle at 18% 70%,rgba(132,82,190,.10),transparent 25%);animation:ambientDrift 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes ambientDrift{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(1%,1%,0) scale(1.05)}}
+.hero-visual:before,.hero-visual:after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+.hero-visual:before{width:12px;height:12px;background:var(--yellow);right:6%;top:17%;box-shadow:0 0 0 8px rgba(255,211,78,.12),0 0 35px rgba(255,211,78,.45);animation:dotFloat 4s ease-in-out infinite}
+.hero-visual:after{width:8px;height:8px;background:#9c78c4;left:5%;bottom:20%;box-shadow:0 0 0 7px rgba(156,120,196,.10);animation:dotFloat 5.5s ease-in-out infinite reverse}
+@keyframes dotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.hero-logo{animation:logoFloat 5s ease-in-out infinite,heroGlow 4s ease-in-out infinite}
+@keyframes heroGlow{0%,100%{filter:drop-shadow(0 15px 22px rgba(50,16,95,.04))}50%{filter:drop-shadow(0 20px 32px rgba(50,16,95,.16))}}
+.hero-sticker,.hero-note{transition:box-shadow .35s,transform .35s}
+.hero-sticker:hover,.hero-note:hover{box-shadow:0 28px 65px rgba(48,19,83,.18)}
+.metrics{position:relative;overflow:hidden}
+.metrics:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,211,78,.08),transparent);transform:translateX(-100%);animation:metricSweep 5s linear infinite}
+@keyframes metricSweep{to{transform:translateX(100%)}}
+.metric strong{transition:transform .35s}
+.metric:hover strong{transform:scale(1.08)}
+.feature,.program,.quote,.subject{will-change:transform;transform-style:preserve-3d}
+.feature:hover,.program:hover,.quote:hover{transform:translateY(-8px) rotateX(1deg)}
+.feature-icon{transition:transform .35s,background .35s}
+.feature:hover .feature-icon{transform:rotate(-6deg) scale(1.08)}
+.section-head h2{position:relative}
+.section-head h2:after{content:'';display:block;width:56px;height:4px;background:var(--yellow);border-radius:99px;margin-top:18px;transform-origin:left;transform:scaleX(.2);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.section-head.visible h2:after{transform:scaleX(1)}
+.about{background:linear-gradient(135deg,#f8f4fb 0%,#f3edf9 48%,#fbf8fd 100%)}
+.sgt-panel{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.sgt-about-visual:hover .sgt-panel{transform:rotate(-1.2deg) translateY(-8px);box-shadow:0 35px 90px rgba(50,16,95,.20)}
+.sgt-stat{transition:transform .35s,box-shadow .35s}
+.sgt-stat:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 20px 45px rgba(50,16,95,.16)}
+.sgt-yellow-tag{animation:tagPulse 3.5s ease-in-out infinite}
+@keyframes tagPulse{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-5px)}}
+.program:before{content:'';position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--yellow),#9c78c4,var(--purple));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.program:hover:before{transform:scaleX(1)}
+.subject{transition:transform .3s,box-shadow .3s,border-color .3s}
+.subject:hover{transform:translateX(6px);box-shadow:0 15px 35px rgba(50,16,95,.09);border-color:#d8c7e8}
+.subject i{transition:transform .3s}
+.subject:hover i{transform:translateX(5px) rotate(-8deg)}
+.quote{transition:transform .3s,box-shadow .3s}
+.quote:hover{box-shadow:0 25px 55px rgba(48,19,83,.11)}
+.stars{animation:starShimmer 3s ease-in-out infinite}
+@keyframes starShimmer{0%,100%{opacity:.72;letter-spacing:3px}50%{opacity:1;letter-spacing:4px}}
+.faq-item{transition:transform .25s,box-shadow .25s}
+.faq-item:hover{transform:translateX(4px);box-shadow:0 12px 28px rgba(50,16,95,.07)}
+.cta-box{box-shadow:0 25px 70px rgba(50,16,95,.10);transition:transform .35s,box-shadow .35s}
+.cta-box:hover{transform:translateY(-4px);box-shadow:0 35px 90px rgba(50,16,95,.16)}
+.whatsapp{animation:waPulse 3s ease-in-out infinite}
+@keyframes waPulse{0%,70%,100%{box-shadow:0 12px 30px rgba(32,189,104,.28),0 0 0 0 rgba(32,189,104,.25)}85%{box-shadow:0 12px 30px rgba(32,189,104,.28),0 0 0 12px rgba(32,189,104,0)}}
+.reveal{transition-delay:var(--delay,0ms)}
+.sgt-progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--yellow),#9c78c4,var(--purple));z-index:9999;box-shadow:0 0 14px rgba(156,120,196,.35)}
+.cursor-glow{position:fixed;z-index:2;width:220px;height:220px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(156,120,196,.08),transparent 68%);margin:-110px 0 0 -110px;mix-blend-mode:multiply}
+@media(max-width:680px){
+ .hero:after{animation-duration:18s}
+ .hero-visual:before{right:2%}
+ .hero-visual:after{left:1%}
+ .feature:hover,.program:hover,.quote:hover{transform:translateY(-5px)}
+ .subject:hover{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
 </style></style><style>.cursor-glow{position:fixed;z-index:999;pointer-events:none;width:18px;height:18px;border:1px solid rgba(50,16,95,.28);border-radius:50%;transform:translate3d(-100px,-100px,0);mix-blend-mode:multiply;transition:width .2s,height .2s,background .2s}.cursor-glow:after{content:'';position:absolute;inset:5px;background:var(--yellow);border-radius:50%;opacity:.75}</style></head><body>
 <div class="announcement">ADMISSIONS OPEN FOR <span>CLASS 11 &amp; 12 COMMERCE</span> · PALDI, AHMEDABAD</div><header class="nav"><div class="wrap nav-inner"><a class="brand" href="#home" aria-label="Sujal Group Tuition home"><span class="brand-mark"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath fill='%2332105f' d='M10 8h80v55c0 30-17 45-40 55C27 108 10 93 10 63z'/%3E%3Ccircle cx='82' cy='14' r='8' fill='%23ffd34e'/%3E%3Ctext x='50' y='66' text-anchor='middle' fill='white' font-family='Arial' font-size='27' font-weight='700'%3ESGT%3C/text%3E%3C/svg%3E" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></span><span>SUJAL GROUP<small>COMMERCE EDUCATION</small></span></a><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#about">About</a><a href="#classes">Classes</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav><div class="nav-actions"><a class="phone-mini" href="tel:+916353815210">+91 63538 15210</a><a class="btn small" href="#contact">Enquire now ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button></div></div></header>
 <main><section class="hero" id="home"><div class="wrap hero-grid"><div class="hero-text reveal"><div class="eyebrow">Classes 8–12 · Learn with confidence</div><h1>Learn smarter.<br><em>Grow stronger.</em></h1><p class="hero-copy">Concept-focused tuition for Classes 8–12, with experienced mentors, small batches, regular practice and personal guidance. From building the right foundation to mastering Commerce, SGT makes learning clear, structured and confidence-building.</p><div class="hero-buttons"><a class="btn yellow" href="#classes">Explore our classes <span>↗</span></a><a class="btn light" href="#contact">Talk to a mentor</a></div><div class="trust-row"><div class="trust-mark">SGT</div><div class="trust-copy"><strong>Guidance that stays with you</strong>Learn with mentors who care about your progress.</div></div></div><div class="hero-visual reveal"><div class="visual-backdrop"></div><div class="hero-sticker">YOUR NEXT CHAPTER<b>Starts <span>here.</span></b></div><div class="hero-logo" aria-label="Sujal Group Tuition logo"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 240'%3E%3Cpath fill='%2332105f' d='M20 12h170v108c0 55-37 84-85 108-48-24-85-53-85-108z'/%3E%3Ccircle cx='177' cy='24' r='13' fill='%23ffd34e'/%3E%3Ctext x='105' y='126' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='52' font-weight='800'%3ESGT%3C/text%3E%3C/svg%3E"><strong>SUJAL GROUP<br>TUITION</strong><span>COMMERCE EDUCATION</span></div><div class="hero-note"><strong>Small batches. <i>Big</i> progress.</strong>Focused learning, one student at a time.</div></div></div></section>
@@ -236,4 +300,34 @@ if(window.matchMedia('(pointer:fine)').matches){
    el.addEventListener('pointerleave',()=>el.style.removeProperty('--hover-scale'));
  });
 })();
-</script></body></html>
+</script>
+<script id="sgt-attraction-js">
+(()=> {
+  // Gentle 3D tilt for the high-value cards.
+  if(matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.feature,.program,.quote,.subject').forEach(card=>{
+      card.addEventListener('pointermove',e=>{
+        const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform='translateY(-7px) rotateX('+(-y*2.5)+'deg) rotateY('+(x*2.5)+'deg)';
+      });
+      card.addEventListener('pointerleave',()=>card.style.removeProperty('transform'));
+    });
+  }
+  // Count-up the headline metrics when they enter view.
+  const nums=document.querySelectorAll('.metric strong');
+  const countObserver=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target, raw=el.textContent.trim(), m=raw.match(/^(\d+)(.*)$/);
+    if(!m)return;
+    const target=Number(m[1]),suffix=m[2];let start=0;const duration=900,t0=performance.now();
+    const tick=t=>{
+      const p=Math.min(1,(t-t0)/duration),ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*ease)+suffix;
+      if(p<1)requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);countObserver.unobserve(el);
+  }),{threshold:.7});
+  nums.forEach(n=>countObserver.observe(n));
+})();
+</script>
+</body></html>
