@@ -254,24 +254,31 @@ body{overflow-x:hidden}
  .sgt-film__chapters{right:24px;bottom:76px}
 }
 @media(prefers-reduced-motion:reduce){.sgt-film__video{display:none}.sgt-film__stage{background:linear-gradient(135deg,#210a40,#54258a)}}
+
+/* FULL-SITE CINEMATIC SCROLL REVEAL — video is scrubbed by the entire page */
+.sgt-global-film{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#170b2b;pointer-events:none}
+.sgt-global-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;opacity:.72;transform:scale(1.025);will-change:transform}
+.sgt-global-film__shade{position:absolute;inset:0;background:linear-gradient(115deg,rgba(20,7,39,.52),rgba(20,7,39,.12) 52%,rgba(20,7,39,.34)),linear-gradient(0deg,rgba(20,7,39,.38),rgba(20,7,39,.08))}
+.sgt-global-film__grain{position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+.sgt-global-film__progress{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;font:800 10px Manrope;letter-spacing:.12em}
+.sgt-global-film__progress i{display:block;width:2px;height:110px;background:rgba(255,255,255,.24);position:relative;overflow:hidden}
+.sgt-global-film__progress i:after{content:'';position:absolute;inset:0;background:#ffd34e;transform:scaleY(var(--page-progress,0));transform-origin:top}
+body{background:transparent}
+.announcement{background:rgba(50,16,95,.94)}
+.nav{background:rgba(255,254,250,.88)}
+.hero,.programs,.testimonials{background:rgba(255,254,250,.88)}
+.about,.subjects,.faq{background:rgba(247,243,250,.9)}
+.metrics{background:rgba(50,16,95,.96)}
+.schedule-panel{background:rgba(50,16,95,.96)}
+footer{background:rgba(31,13,49,.97)}
+.section{position:relative}
+.reveal{filter:blur(3px)}.reveal.visible{filter:blur(0)}
+@media(max-width:680px){.sgt-global-film video{object-position:57% center}.sgt-global-film__progress{right:7px}.sgt-global-film__progress i{height:70px}.hero,.programs,.testimonials{background:rgba(255,254,250,.94)}.about,.subjects,.faq{background:rgba(247,243,250,.95)}}
+@media(prefers-reduced-motion:reduce){.sgt-global-film video{display:none}}
+
 </style></style><style>.cursor-glow{position:fixed;z-index:999;pointer-events:none;width:18px;height:18px;border:1px solid rgba(50,16,95,.28);border-radius:50%;transform:translate3d(-100px,-100px,0);mix-blend-mode:multiply;transition:width .2s,height .2s,background .2s}.cursor-glow:after{content:'';position:absolute;inset:5px;background:var(--yellow);border-radius:50%;opacity:.75}</style></head><body>
 <div class="announcement">ADMISSIONS OPEN FOR <span>CLASS 11 &amp; 12 COMMERCE</span> · PALDI, AHMEDABAD</div><header class="nav"><div class="wrap nav-inner"><a class="brand" href="#home" aria-label="Sujal Group Tuition home"><span class="brand-mark"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath fill='%2332105f' d='M10 8h80v55c0 30-17 45-40 55C27 108 10 93 10 63z'/%3E%3Ccircle cx='82' cy='14' r='8' fill='%23ffd34e'/%3E%3Ctext x='50' y='66' text-anchor='middle' fill='white' font-family='Arial' font-size='27' font-weight='700'%3ESGT%3C/text%3E%3C/svg%3E" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></span><span>SUJAL GROUP<small>COMMERCE EDUCATION</small></span></a><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#about">About</a><a href="#classes">Classes</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav><div class="nav-actions"><a class="phone-mini" href="tel:+916353815210">+91 63538 15210</a><a class="btn small" href="#contact">Enquire now ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button></div></div></header>
 <main>
-<section class="sgt-film" id="sgtFilm" aria-label="Sujal Group Tuition cinematic introduction">
- <div class="sgt-film__stage">
-  <video class="sgt-film__video" id="sgtFilmVideo" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true">
-   <source src="/assets/sgt-scroll.mp4" type="video/mp4">
-  </video>
-  <div class="sgt-film__shade"></div><div class="sgt-film__grain"></div>
-  <div class="sgt-film__content">
-   <div class="sgt-film__eyebrow" id="sgtFilmEyebrow">SUJAL GROUP TUITION · AHMEDABAD</div>
-   <h2 class="sgt-film__title" id="sgtFilmTitle">Every future<br>starts with <em>learning.</em></h2>
-   <p class="sgt-film__copy" id="sgtFilmCopy">A place to ask better questions, build stronger concepts and discover what you are capable of.</p>
-  </div>
-  <div class="sgt-film__chapters" aria-hidden="true"><i class="sgt-film__dot active"></i><i class="sgt-film__dot"></i><i class="sgt-film__dot"></i><i class="sgt-film__dot"></i></div>
-  <div class="sgt-film__bottom"><span>SGT — LEARN / GROW / ACHIEVE</span><span class="sgt-film__scroll"><span>SCROLL TO EXPLORE</span><i class="sgt-film__line"></i><span id="sgtFilmPercent">00%</span></span></div>
- </div>
-</section>
 <section class="hero" id="home"><div class="wrap hero-grid"><div class="hero-text reveal"><div class="eyebrow">Classes 8–12 · Learn with confidence</div><h1>Learn smarter.<br><em>Grow stronger.</em></h1><p class="hero-copy">Concept-focused tuition for Classes 8–12, with experienced mentors, small batches, regular practice and personal guidance. From building the right foundation to mastering Commerce, SGT makes learning clear, structured and confidence-building.</p><div class="hero-buttons"><a class="btn yellow" href="#classes">Explore our classes <span>↗</span></a><a class="btn light" href="#contact">Talk to a mentor</a></div><div class="trust-row"><div class="trust-mark">SGT</div><div class="trust-copy"><strong>Guidance that stays with you</strong>Learn with mentors who care about your progress.</div></div></div><div class="hero-visual reveal"><div class="visual-backdrop"></div><div class="hero-sticker">YOUR NEXT CHAPTER<b>Starts <span>here.</span></b></div><div class="hero-logo" aria-label="Sujal Group Tuition logo"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 240'%3E%3Cpath fill='%2332105f' d='M20 12h170v108c0 55-37 84-85 108-48-24-85-53-85-108z'/%3E%3Ccircle cx='177' cy='24' r='13' fill='%23ffd34e'/%3E%3Ctext x='105' y='126' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='52' font-weight='800'%3ESGT%3C/text%3E%3C/svg%3E"><strong>SUJAL GROUP<br>TUITION</strong><span>COMMERCE EDUCATION</span></div><div class="hero-note"><strong>Small batches. <i>Big</i> progress.</strong>Focused learning, one student at a time.</div></div></div></section>
 <div class="metrics"><div class="wrap metrics-grid"><div class="metric"><strong>11th</strong><span>Commerce foundation</span></div><div class="metric"><strong>12th</strong><span>Board exam focus</span></div><div class="metric"><strong>1:1</strong><span>Personal guidance</span></div><div class="metric"><strong>100%</strong><span>Commitment to learning</span></div></div></div>
 <section class="section"><div class="wrap"><div class="section-head center reveal"><div class="eyebrow">The SGT difference</div><h2>More than tuition.<br>It's the right guidance.</h2><p>A supportive learning environment where questions are welcomed, concepts are strengthened and every student gets the attention they deserve.</p></div><div class="features"><article class="feature reveal"><div class="feature-icon">✦</div><h3>Experienced Faculty</h3><p>Learn from dedicated mentors who make complex commerce concepts easier with practical examples and clear explanations.</p></article><article class="feature reveal"><div class="feature-icon">◎</div><h3>Small Batch Size</h3><p>Limited students in every batch mean more interaction, personal attention and time to clear every doubt.</p></article><article class="feature reveal"><div class="feature-icon">↗</div><h3>Regular Tests &amp; Tracking</h3><p>Weekly tests, assignments and progress reviews help students identify gaps and keep improving consistently.</p></article><article class="feature reveal"><div class="feature-icon">◇</div><h3>Board &amp; Career Readiness</h3><p>Build a strong academic base for board exams and future pathways such as CA, CS, CUET and more.</p></article></div></div></section>
@@ -379,31 +386,17 @@ if(window.matchMedia('(pointer:fine)').matches){
 </script>
 
 <script id="sgt-scroll-film">
-(()=> {
- const section=document.getElementById('sgtFilm'),video=document.getElementById('sgtFilmVideo');
- if(!section||!video)return;
- const title=document.getElementById('sgtFilmTitle'),eyebrow=document.getElementById('sgtFilmEyebrow'),copy=document.getElementById('sgtFilmCopy'),percent=document.getElementById('sgtFilmPercent');
- const dots=[...section.querySelectorAll('.sgt-film__dot')],line=section.querySelector('.sgt-film__line');
- const chapters=[
-  {at:0,title:'Every future<br>starts with <em>learning.</em>',eyebrow:'SUJAL GROUP TUITION · AHMEDABAD',copy:'A place to ask better questions, build stronger concepts and discover what you are capable of.'},
-  {at:.22,title:'Curiosity is<br>where it <em>begins.</em>',eyebrow:'A SPACE TO THINK BIGGER',copy:'Every lesson begins with a question. Every question opens the door to a clearer understanding.'},
-  {at:.48,title:'Understand.<br>Don’t just <em>memorise.</em>',eyebrow:'CONCEPTS THAT STAY WITH YOU',copy:'Patient teaching, practical examples and focused guidance make difficult topics feel possible.'},
-  {at:.74,title:'Small steps.<br><em>Big futures.</em>',eyebrow:'YOUR NEXT CHAPTER STARTS HERE',copy:'Build confidence through practice, personal attention and a learning environment that moves you forward.'}
- ];
- let active=-1,frame=0,duration=15,ready=false;
- video.addEventListener('loadedmetadata',()=>{duration=video.duration||15;ready=true;});
+(()=>{
+ const video=document.getElementById('sgtFilmVideo'),percent=document.getElementById('sgtFilmPercent'),bar=document.getElementById('sgtFilmProgress');
+ if(!video)return;
+ let duration=0,ready=false,frame=0;
+ video.addEventListener('loadedmetadata',()=>{duration=video.duration||0;ready=true;paint()});
  const paint=()=>{
-  const r=section.getBoundingClientRect(),travel=section.offsetHeight-innerHeight;
-  const p=Math.max(0,Math.min(1,-r.top/Math.max(1,travel)));
-  const pct=Math.round(p*100);
-  percent.textContent=String(pct).padStart(2,'0')+'%';
-  line.style.setProperty('--film-progress',p);
-  const idx=chapters.reduce((a,c,i)=>p>=c.at?i:a,0);
-  if(idx!==active){active=idx;title.innerHTML=chapters[idx].title;eyebrow.textContent=chapters[idx].eyebrow;copy.textContent=chapters[idx].copy;dots.forEach((d,i)=>d.classList.toggle('active',i===idx));}
-  if(ready&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   const target=Math.max(0,Math.min(duration-.04,p*duration));
-   if(Math.abs(video.currentTime-target)>.035){try{video.currentTime=target}catch(e){}}
-  }
+  const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  const p=Math.max(0,Math.min(1,scrollY/max));
+  document.documentElement.style.setProperty('--page-progress',p);
+  if(percent)percent.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';
+  if(ready&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const target=Math.max(0,Math.min(duration-.04,p*duration));if(Math.abs(video.currentTime-target)>.025){try{video.currentTime=target}catch(e){}}}
  };
  const onScroll=()=>{if(!frame)frame=requestAnimationFrame(()=>{paint();frame=0})};
  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);video.addEventListener('loadedmetadata',paint);paint();
